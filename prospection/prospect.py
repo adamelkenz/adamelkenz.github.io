@@ -7,7 +7,9 @@ Commandes :
   audit    [--max 50]                  (analyse les sites, trouve emails, calcule le score/service)
   export   [--min-score 40]            (CSV + SMS à copier-coller : sortie/)
   send     [--limit 20] [--go]         (email via SMTP ; simulation sans --go)
-  optout   adresse@exemple.fr          (blacklist)
+  optout   adresse@exemple.fr | 06...    (blacklist email ou téléphone)
+  run      [--go] [--force]            (cycle quotidien complet, pour cron)
+  inbox                                (lit les réponses)
   stats
 """
 import argparse, csv, json, re, smtplib, sqlite3, ssl, sys, time, urllib.parse, urllib.request
@@ -48,6 +50,11 @@ def db():
         https INT, mobile INT, chatbot INT, annee INT, score_site INT, score_chatbot INT, score_vocal INT,
         service TEXT, contacte_le TEXT)""")
     c.execute("CREATE TABLE IF NOT EXISTS optout(email TEXT PRIMARY KEY)")
+    for col in ("relance INT DEFAULT 0", "dernier_envoi TEXT", "sms_le TEXT", "reponse TEXT", "msgid TEXT"):
+        try:
+            c.execute("ALTER TABLE p ADD COLUMN " + col)
+        except sqlite3.OperationalError:
+            pass
     return c
 
 
@@ -241,9 +248,19 @@ def main():
     x = s.add_parser("send"); x.add_argument("--limit", type=int, default=20); x.add_argument("--min-score", type=int, default=50); x.add_argument("--go", action="store_true")
     x = s.add_parser("optout"); x.add_argument("email")
     s.add_parser("stats")
+    x = s.add_parser("run"); x.add_argument("--go", action="store_true"); x.add_argument("--force", action="store_true", help="ignore les horaires"); x.add_argument("--min-score", type=int, default=50)
+    s.add_parser("inbox")
     a = p.parse_args()
+    if a.cmd in ("run", "inbox"):
+        import auto
+        if a.cmd == "run":
+            auto.run(a)
+        else:
+            c = db(); auto.init(c); print("\n".join(auto.inbox(c, cfg())) or "rien de nouveau")
+        return
     if a.cmd == "optout":
-        c = db(); c.execute("INSERT OR IGNORE INTO optout VALUES(?)", (a.email.lower(),)); c.execute("UPDATE p SET statut='optout' WHERE email=?", (a.email.lower(),)); c.commit(); print("ok"); return
+        import auto
+        auto.optout(db(), a.email); print("ok"); return
     if a.cmd == "stats":
         for r in db().execute("SELECT statut, COUNT(*) n FROM p GROUP BY statut"): print(r["statut"], r["n"])
         return
