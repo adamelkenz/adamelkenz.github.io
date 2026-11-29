@@ -1,0 +1,11 @@
+{
+  "prenom": "Adam",
+  "entreprise": "Nom de ton agence",
+  "signature": "Adam\nNom de ton agence\n06 00 00 00 00 - ton-site.fr",
+  "mention_legale": "Nom de ton agence - SIRET 000 000 000 00000 - adresse. Vos coordonnées professionnelles proviennent de sources publiques (OpenStreetMap, votre site) et servent uniquement à ce contact.",
+  "tel_stop": "06 00 00 00 00",
+  "smtp_host": "smtp.gmail.com",
+  "smtp_user": "toi@ton-domaine-secondaire.fr",
+  "smtp_password": "MOT_DE_PASSE_D_APPLICATION",
+  "delai_secondes": 90
+}
