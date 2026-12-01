@@ -1,0 +1,32 @@
+{
+  "prenom": "Adam",
+  "entreprise": "Nom de ton agence",
+  "signature": "Adam\nNom de ton agence\n06 00 00 00 00 - ton-site.fr",
+  "mention_legale": "Nom de ton agence - SIRET 000 000 000 00000 - adresse. Vos coordonnées professionnelles proviennent de sources publiques (OpenStreetMap, votre site) et servent uniquement à ce contact.",
+  "tel_stop": "06 00 00 00 00",
+
+  "smtp_host": "smtp.gmail.com",
+  "imap_host": "imap.gmail.com",
+  "smtp_user": "toi@ton-domaine-secondaire.fr",
+  "smtp_password": "MOT_DE_PASSE_D_APPLICATION",
+  "delai_secondes": 90,
+  "fuseau": "Europe/Paris",
+
+  "max_email_par_jour": 30,
+  "max_sms_par_jour": 20,
+
+  "cibles": [
+    {"ville": "Avignon", "metier": "garage"},
+    {"ville": "Avignon", "metier": "restaurant"},
+    {"ville": "Avignon", "metier": "coiffeur"},
+    {"ville": "Orange", "metier": "artisan"}
+  ],
+
+  "notify_url": "https://ntfy.sh/CHOISIS-UN-NOM-SECRET-LONG",
+
+  "sms": {
+    "url": "http://192.168.1.20:8080/message",
+    "user": "sms",
+    "password": "MOT_DE_PASSE_DE_L_APPLI_ANDROID"
+  }
+}
