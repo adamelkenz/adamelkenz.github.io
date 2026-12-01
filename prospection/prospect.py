@@ -3,6 +3,8 @@
 Aucune dépendance : bibliothèque standard Python 3.9+ uniquement.
 
 Commandes :
+  import-csv fichier.csv [--metier garage] [--ville Avignon]   (export Google Maps / Outscraper...)
+  verify                               (re-vérifie les emails : syntaxe, MX)
   collect  --ville "Avignon" --metier garage [--max 100]
   audit    [--max 50]                  (analyse les sites, trouve emails, calcule le score/service)
   export   [--min-score 40]            (CSV + SMS à copier-coller : sortie/)
@@ -17,6 +19,7 @@ from datetime import datetime
 from email.message import EmailMessage
 from html.parser import HTMLParser
 from pathlib import Path
+import verify
 
 HERE = Path(__file__).parent
 DB = HERE / "prospects.db"
@@ -86,6 +89,59 @@ def collect(a):
     print(f"{n} nouveaux prospects ({len(data.get('elements', []))} trouvés) -> {DB.name}")
 
 
+# ---------- 1bis. IMPORT CSV (export Google Maps via omkarcloud, Outscraper, etc.) ----------
+ALIAS = {
+    "nom": ("name", "nom", "title", "business name", "business_name", "company"),
+    "tel": ("phone", "telephone", "téléphone", "phone_number", "phone number", "tel"),
+    "site": ("website", "site", "site web", "web", "domain", "site_web"),
+    "email": ("email", "emails", "email_1", "email 1", "e-mail", "mail"),
+    "ville": ("city", "ville", "town"),
+    "adresse": ("address", "adresse", "full_address", "full address"),
+    "categorie": ("category", "categorie", "catégorie", "main_category", "type"),
+}
+
+
+def champ(row, cle):
+    for k, v in row.items():
+        if k and k.strip().lower() in ALIAS[cle] and v and str(v).strip():
+            return str(v).strip()
+    return ""
+
+
+def import_csv(a):
+    import hashlib
+    c, n, vus = db(), 0, 0
+    with open(a.fichier, newline="", encoding="utf-8-sig") as f:
+        dialecte = csv.Sniffer().sniff(f.read(4096), delimiters=",;\t"); f.seek(0)
+        for row in csv.DictReader(f, dialect=dialecte):
+            nom = champ(row, "nom")
+            if not nom:
+                continue
+            vus += 1
+            site = champ(row, "site")
+            if "google." in site or "goo.gl" in site:
+                site = ""
+            mail = (re.split(r"[;, ]+", champ(row, "email")) or [""])[0].lower()
+            tel = champ(row, "tel")
+            ville = a.ville or champ(row, "ville") or (champ(row, "adresse").split(",")[-1].strip() if champ(row, "adresse") else "")
+            ville = re.sub(r"^\d{5}\s*", "", ville)
+            cle = "csv:" + hashlib.sha1(f"{nom}|{tel}|{ville}".lower().encode()).hexdigest()[:16]
+            n += c.execute("INSERT OR IGNORE INTO p(osm,nom,metier,ville,tel,email,site) VALUES(?,?,?,?,?,?,?)",
+                           (cle, nom, a.metier or champ(row, "categorie").lower() or "autre", ville, tel, mail, site)).rowcount
+    c.commit()
+    print(f"{n} nouveaux prospects importés ({vus} lignes lues) -> lance ensuite : python3 prospect.py audit")
+
+
+def verifier_emails(a):
+    c = db()
+    for r in c.execute("SELECT id, nom, email FROM p WHERE email!='' AND statut IN ('nouveau','audité')").fetchall():
+        ok, raison = verify.verifier(r["email"])
+        if not ok:
+            print(f"{r['nom'][:30]:30} {r['email']} -> {raison}")
+            c.execute("UPDATE p SET email='' WHERE id=?", (r["id"],))
+    c.commit()
+
+
 # ---------- 2/3. ENRICHISSEMENT + SCORING ----------
 class Scan(HTMLParser):
     def __init__(self):
@@ -140,6 +196,11 @@ def audit(a):
             if not mail:
                 em = find_emails(html, url)
                 mail = em[0] if em else ""
+        if mail:
+            ok, raison = verify.verifier(mail)
+            if not ok:
+                print(f"   email écarté ({mail}) : {raison}")
+                mail = ""
         # scores 0-100 (heuristiques simples, à ajuster)
         if not r["site"]:
             s_site = 90
@@ -248,6 +309,8 @@ def main():
     x = s.add_parser("send"); x.add_argument("--limit", type=int, default=20); x.add_argument("--min-score", type=int, default=50); x.add_argument("--go", action="store_true")
     x = s.add_parser("optout"); x.add_argument("email")
     s.add_parser("stats")
+    x = s.add_parser("import-csv"); x.add_argument("fichier"); x.add_argument("--metier", default=""); x.add_argument("--ville", default="")
+    s.add_parser("verify")
     x = s.add_parser("run"); x.add_argument("--go", action="store_true"); x.add_argument("--force", action="store_true", help="ignore les horaires"); x.add_argument("--min-score", type=int, default=50)
     s.add_parser("inbox")
     a = p.parse_args()
@@ -264,7 +327,7 @@ def main():
     if a.cmd == "stats":
         for r in db().execute("SELECT statut, COUNT(*) n FROM p GROUP BY statut"): print(r["statut"], r["n"])
         return
-    {"collect": collect, "audit": audit, "export": export, "send": send}[a.cmd](a)
+    {"collect": collect, "audit": audit, "export": export, "send": send, "import-csv": import_csv, "verify": verifier_emails}[a.cmd](a)
 
 
 if __name__ == "__main__":

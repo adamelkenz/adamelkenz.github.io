@@ -9,6 +9,22 @@ Cycle quotidien : réponses (IMAP) → relances J+4 / J+9 → SMS de relance →
    `0 9-17 * * 1-5  cd /chemin/prospection && python3 prospect.py run --go >> run.log 2>&1`
    Le script respecte lui-même les horaires (lun-ven 9h-18h, hors fériés) et les quotas.
 
+## Importer des prospects depuis Google Maps (CSV)
+Le programme ne scrape pas Google Maps lui-même (contraire à leurs CGU, et fragile). Exporte un CSV avec l'outil de ton choix
+(ex. omkarcloud/google-maps-scraper, Outscraper), puis :
+```
+python3 prospect.py import-csv export.csv --metier garage --ville Avignon
+python3 prospect.py audit
+```
+Les colonnes courantes (name, phone, website, emails, address, category…) sont reconnues automatiquement, les doublons ignorés.
+Les liens `google.com/maps` ne sont pas pris pour des sites web.
+
+## Vérification des emails
+L'audit vérifie chaque adresse trouvée : syntaxe, domaines jetables, existence du domaine mail (MX). Une adresse invalide est écartée
+(le prospect reste joignable par SMS). Aucun sondage SMTP (risque de blacklist de ton IP). Si le DNS est indisponible, rien n'est supprimé.
+`python3 prospect.py verify` re-vérifie la base ; `pip install dnspython` rend le test MX plus fiable (optionnel).
+Cette vérification n'attrape pas les boîtes qui n'existent pas sur un domaine valide : surveille le taux de rebonds (`reponses.log`).
+
 ## Garde-fous intégrés
 - Montée en charge : 5 envois/jour la 1re semaine, +5 par semaine, plafonné par `max_*_par_jour`.
 - Désinscription (« STOP ») détectée dans les réponses → blacklist ; rebonds → adresse invalide ; répondeurs ignorés.
