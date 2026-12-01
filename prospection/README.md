@@ -9,7 +9,23 @@ Cycle quotidien : réponses (IMAP) → relances J+4 / J+9 → SMS de relance →
    `0 9-17 * * 1-5  cd /chemin/prospection && python3 prospect.py run --go >> run.log 2>&1`
    Le script respecte lui-même les horaires (lun-ven 9h-18h, hors fériés) et les quotas.
 
-## Importer des prospects depuis Google Maps (CSV)
+## Sourcing avec Google Maps Extractor (omkarcloud)
+Source : https://github.com/omkarcloud/google-maps-scraper (licence MIT). C'est une **application de bureau** à télécharger sur omkar.cloud,
+avec un compte gratuit (200 recherches/mois, ~500 résultats chacune). Elle n'a pas d'interface en ligne de commande : le programme
+ne peut pas la piloter, c'est donc toi qui lances les recherches, et le cycle quotidien fait le reste.
+
+1. Dans l'application : saisis une recherche (ex. « garages à Avignon »), lance, puis exporte en **CSV**.
+2. Dépose le fichier dans `prospection/imports/`. Nom conseillé : `metier__ville.csv` (ex. `garage__avignon.csv`, métiers : garage, restaurant,
+   coiffeur, dentiste, boulangerie, artisan, immobilier, veterinaire, institut, fleuriste). Sans ce format, le métier est déduit de la colonne de catégorie.
+3. Au cycle suivant (`run --go`), le fichier est importé (doublons ignorés grâce à KGMID, établissements fermés écartés), les sites sont audités,
+   les emails extraits et vérifiés, puis le fichier est rangé dans `imports/traites/`.
+4. Quand le stock de prospects est bas, tu reçois une notification qui te rappelle de relancer une recherche.
+
+Les emails ne sont **pas** dans l'export gratuit (c'est l'« enrichissement » payant d'omkarcloud) : l'audit les cherche lui-même sur les sites.
+Mets une cible 1 ville + 1 métier par fichier pour garder des messages pertinents. Manuellement : `python3 prospect.py import-csv fichier.csv`.
+Google Maps interdit le scraping dans ses conditions d'utilisation : l'usage de l'outil est sous ta responsabilité.
+
+## Importer d'autres CSV (Outscraper, etc.)
 Le programme ne scrape pas Google Maps lui-même (contraire à leurs CGU, et fragile). Exporte un CSV avec l'outil de ton choix
 (ex. omkarcloud/google-maps-scraper, Outscraper), puis :
 ```

@@ -2,3 +2,6 @@ config.json
 prospects.db
 sortie/
 __pycache__/
+imports/
+reponses.log
+run.log

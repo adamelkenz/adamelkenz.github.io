@@ -228,6 +228,24 @@ def optout(c, cle):
     c.commit()
 
 
+# ---------- dossier imports/ ----------
+def importer_dossier(go):
+    """Importe chaque CSV de imports/ (nom conseillé : metier__ville.csv, ex. garage__avignon.csv) puis le range dans imports/traites/."""
+    dossier = P.HERE / "imports"
+    dossier.mkdir(exist_ok=True)
+    fait = 0
+    for f in sorted(dossier.glob("*.csv")):
+        metier, _, ville = f.stem.partition("__")
+        metier = metier.lower() if metier.lower() in P.METIERS else ""
+        print(f"Import de {f.name}" + ("" if go else " (simulation : fichier non importé)"))
+        if go:
+            P.import_csv(type("A", (), {"fichier": str(f), "metier": metier, "ville": ville.replace("-", " ").title()}))
+            (dossier / "traites").mkdir(exist_ok=True)
+            f.rename(dossier / "traites" / f"{datetime.now():%Y%m%d-%H%M}-{f.name}")
+        fait += 1
+    return fait
+
+
 # ---------- cycle quotidien ----------
 def prochaine_cible(c, conf):
     cibles = conf.get("cibles", [])
@@ -253,6 +271,16 @@ def run(a):
                 f.write(f"{now:%Y-%m-%d %H:%M} {ligne}\n")
     except Exception as e:
         print("lecture boîte mail échouée:", e)
+
+    # 1bis. nouveaux CSV déposés dans imports/ (exports omkarcloud Google Maps Extractor) + audit des nouveaux prospects
+    try:
+        importes = importer_dossier(go)
+        if go or importes:
+            nouveaux = c.execute("SELECT COUNT(*) FROM p WHERE statut='nouveau'").fetchone()[0]
+            if nouveaux and go:
+                P.audit(type("A", (), {"max": conf.get("audit_par_cycle", 80)}))
+    except Exception as e:
+        print("import/audit échoué:", e)
 
     # 2. envois (jours/heures ouvrés seulement)
     if not ouvre(now) and not a.force:
@@ -321,6 +349,11 @@ def run(a):
     stock = c.execute("SELECT COUNT(*) FROM p WHERE statut='audité' AND (email!='' OR tel!='')").fetchone()[0]
     if stock < 2 * conf.get("max_email_par_jour", 30):
         cible = prochaine_cible(c, conf)
+        if not cible and go:
+            deja = c.execute("SELECT v FROM kv WHERE k='alerte_stock'").fetchone()
+            if not deja or deja[0] != date.today().isoformat():
+                notifier(conf, f"Stock de prospects bas ({stock}) : lance une recherche dans Google Maps Extractor et dépose le CSV dans prospection/imports/")
+                c.execute("INSERT OR REPLACE INTO kv VALUES('alerte_stock',?)", (date.today().isoformat(),)); c.commit()
         if cible:
             print(f"Stock bas ({stock}) : collecte {cible}")
             try:

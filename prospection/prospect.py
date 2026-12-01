@@ -92,13 +92,31 @@ def collect(a):
 # ---------- 1bis. IMPORT CSV (export Google Maps via omkarcloud, Outscraper, etc.) ----------
 ALIAS = {
     "nom": ("name", "nom", "title", "business name", "business_name", "company"),
-    "tel": ("phone", "telephone", "téléphone", "phone_number", "phone number", "tel"),
+    "tel": ("phone", "telephone", "téléphone", "phone_number", "phone number", "tel", "phone_international"),
     "site": ("website", "site", "site web", "web", "domain", "site_web"),
     "email": ("email", "emails", "email_1", "email 1", "e-mail", "mail"),
     "ville": ("city", "ville", "town"),
+    "statut": ("business_status", "status"),
+    "kgmid": ("kgmid",),
     "adresse": ("address", "adresse", "full_address", "full address"),
-    "categorie": ("category", "categorie", "catégorie", "main_category", "type"),
+    "categorie": ("main_category", "category", "categorie", "catégorie", "type"),
+    "detailed_address": ("detailed_address",),
 }
+
+
+def ville_depuis(adresse):
+    """Extrait la ville d'une adresse texte ou d'un dictionnaire (export omkarcloud : DETAILED_ADDRESS)."""
+    adresse = (adresse or "").strip()
+    if adresse.startswith("{"):
+        try:
+            import ast
+            d = json.loads(adresse) if adresse.startswith('{"') else ast.literal_eval(adresse)
+            for k in ("city", "ville", "municipality", "locality", "town"):
+                if d.get(k):
+                    return str(d[k])
+        except Exception:
+            return ""
+    return adresse.split(",")[-1].strip() if adresse else ""
 
 
 def champ(row, cle):
@@ -123,9 +141,12 @@ def import_csv(a):
                 site = ""
             mail = (re.split(r"[;, ]+", champ(row, "email")) or [""])[0].lower()
             tel = champ(row, "tel")
-            ville = a.ville or champ(row, "ville") or (champ(row, "adresse").split(",")[-1].strip() if champ(row, "adresse") else "")
+            if re.search(r"closed|ferm", champ(row, "statut"), re.I):
+                continue  # établissement fermé
+            ville = champ(row, "ville") or ville_depuis(champ(row, "detailed_address") or champ(row, "adresse")) or a.ville
             ville = re.sub(r"^\d{5}\s*", "", ville)
-            cle = "csv:" + hashlib.sha1(f"{nom}|{tel}|{ville}".lower().encode()).hexdigest()[:16]
+            cle = "kgmid:" + champ(row, "kgmid") if champ(row, "kgmid") else \
+                "csv:" + hashlib.sha1(f"{nom}|{tel}|{ville}".lower().encode()).hexdigest()[:16]
             n += c.execute("INSERT OR IGNORE INTO p(osm,nom,metier,ville,tel,email,site) VALUES(?,?,?,?,?,?,?)",
                            (cle, nom, a.metier or champ(row, "categorie").lower() or "autre", ville, tel, mail, site)).rowcount
     c.commit()
