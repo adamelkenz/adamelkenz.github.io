@@ -1,0 +1,7 @@
+Bibliothèques tierces hébergées sur le site
+
+three.js r128 — https://threejs.org — licence MIT
+Copyright © 2010-2021 three.js authors
+
+Leaflet 1.9.4 — https://leafletjs.com — licence BSD 2-Clause
+Copyright © 2010-2023 Volodymyr Agafonkin, © 2010-2011 CloudMade
