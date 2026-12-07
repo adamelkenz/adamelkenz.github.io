@@ -1,4 +1,5 @@
-// Effets communs à toutes les pages : chargement différé de la 3D et de la carte, en-tête,
+// Effets communs à toutes les pages : chargement différé de la 3D et de la carte (bibliothèques hébergées
+// dans js/vendor, sans service tiers), en-tête,
 // apparition au défilement, cartes interactives, compteurs, FAQ animée, fonds animés, galerie.
 document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -31,7 +32,7 @@ const idle = (fn) => ('requestIdleCallback' in window ? requestIdleCallback(fn, 
     started = true;
     clearTimeout(timer);
     events.forEach((ev) => window.removeEventListener(ev, start));
-    idle(() => loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js')
+    idle(() => loadScript(BASE_JS + 'vendor/three.min.js')
       .then(() => loadScript(BASE_JS + 'door3d.js'))
       .then(() => door.classList.add('ready'))
       .catch(() => door.classList.add('ready')));
@@ -48,8 +49,8 @@ const idle = (fn) => ('requestIdleCallback' in window ? requestIdleCallback(fn, 
   const io = new IntersectionObserver((entries) => {
     if (!entries.some((en) => en.isIntersecting)) return;
     io.disconnect();
-    loadStyle('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css');
-    loadScript('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js')
+    loadStyle(BASE_JS + 'vendor/leaflet.min.css');
+    loadScript(BASE_JS + 'vendor/leaflet.min.js')
       .then(() => loadScript(BASE_JS + 'zones-map.js'));
   }, { rootMargin: '600px 0px' });
   io.observe(map);
@@ -131,7 +132,7 @@ const idle = (fn) => ('requestIdleCallback' in window ? requestIdleCallback(fn, 
       const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       el.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
       el.style.setProperty('--my', (y * 100).toFixed(1) + '%');
-      el.style.transform = `perspective(900px) rotateX(${((0.5 - y) * 6).toFixed(2)}deg) rotateY(${((x - 0.5) * 7).toFixed(2)}deg) translateY(-4px)`;
+      el.style.transform = `perspective(900px) rotateX(${((0.5 - y) * 4).toFixed(2)}deg) rotateY(${((x - 0.5) * 5).toFixed(2)}deg) translateY(-4px)`;
     });
     el.addEventListener('pointerleave', () => { el.style.transform = ''; });
   });
@@ -162,7 +163,7 @@ const idle = (fn) => ('requestIdleCallback' in window ? requestIdleCallback(fn, 
   });
 })();
 
-// Hero : halo qui suit la souris, mots qui défilent et compteurs.
+// Hero : halo qui suit la souris et mots qui défilent.
 (() => {
   const hero = document.querySelector('.hero');
   if (!hero) return;
@@ -186,20 +187,27 @@ const idle = (fn) => ('requestIdleCallback' in window ? requestIdleCallback(fn, 
       }, 320);
     }, 2600);
   }
-  const counters = hero.querySelectorAll('[data-count]');
-  if (reduced) return;
-  counters.forEach((el) => {
+})();
+
+// Compteurs : les chiffres clés (hero, tarifs) défilent de 0 à leur valeur quand ils apparaissent.
+(() => {
+  if (reduced || !('IntersectionObserver' in window)) return;
+  const run = (el) => {
     const end = +el.dataset.count;
     if (!end) return;
-    const t0 = performance.now() + 300, dur = 1200;
-    el.textContent = '0';
+    const t0 = performance.now(), dur = 1100;
     const step = (t) => {
       const k = Math.max(0, Math.min(1, (t - t0) / dur));
       el.textContent = String(Math.round(end * (1 - Math.pow(1 - k, 3))));
       if (k < 1) requestAnimationFrame(step);
     };
+    el.textContent = '0';
     requestAnimationFrame(step);
-  });
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.filter((en) => en.isIntersecting).forEach((en) => { io.unobserve(en.target); run(en.target); });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('[data-count]').forEach((el) => io.observe(el));
 })();
 
 // FAQ : ouverture et fermeture en douceur (la balise <details> reste fonctionnelle sans JS).
@@ -257,7 +265,7 @@ const fillSky = (sky, { shapes, cols, rows, size, opacity, spin = [] }) => {
   sky.innerHTML = fillSky(sky, {
     shapes: ['i-key', 'i-key', 'i-lock', 'i-unlock', 'i-door', 'i-shield', 'i-cylinder', 'i-shutter', 'i-mailbox', 'i-gear'],
     spin: ['i-gear'],
-    cols: small ? 3 : 8, rows: small ? 9 : 6, size: [18, 34], opacity: [.08, .18, .25, .45],
+    cols: small ? 3 : 7, rows: small ? 6 : 5, size: [16, 30], opacity: [.05, .12, .16, .32],
   });
 })();
 
@@ -267,7 +275,7 @@ const fillSky = (sky, { shapes, cols, rows, size, opacity, spin = [] }) => {
   if (!sky) return;
   let html = fillSky(sky, {
     shapes: ['i-sparkle', 'i-sparkle', 'i-sparkle', 'i-euro', 'i-key'],
-    cols: small ? 3 : 7, rows: small ? 6 : 5, size: [8, 24], opacity: [.08, .2, .3, .6],
+    cols: small ? 3 : 6, rows: small ? 5 : 4, size: [8, 22], opacity: [.06, .16, .22, .45],
   });
   [[-10, 8, 9, 0], [5, 40, 11, -4], [-15, 65, 13, -8]].forEach(([l, t, d, dl]) => {
     html += `<span class="shoot" style="left:${l}%;top:${t}%;--sd:${d}s;--sdl:${dl}s"></span>`;

@@ -192,6 +192,107 @@ VILLES = [
         ],
     },
     {
+        'slug': 'serrurier-rochefort-du-gard', 'nom': 'Rochefort-du-Gard', 'a': 'à Rochefort-du-Gard', 'cp': '30650', 'dep': 'Gard',
+        'geo': (43.9761, 4.6894),
+        'lead': "Porte claquée, clé perdue ou serrure bloquée à Rochefort-du-Gard ? À l'ouest d'Avignon, après Les Angles, notre serrurier intervient chez vous 24h/24 et 7j/7.",
+        'intro': [
+            "Rochefort-du-Gard s'étend à l'ouest d'Avignon, après Villeneuve-lès-Avignon et Les Angles. La commune est dans le Gard, mais elle fait partie de notre secteur quotidien : nous y intervenons pour l'ouverture de porte, le changement de serrure ou de cylindre, le blindage et la mise en sécurité après effraction.",
+            "Nos tarifs sont identiques à ceux d'Avignon, déplacement inclus, et vous sont communiqués avant que le serrurier ne parte.",
+        ],
+        'habitat': [
+            "Le village ancien, au pied de la colline où se dresse le sanctuaire Notre-Dame-de-Grâce, compte des maisons de pierre aux portes en bois. La commune s'est beaucoup développée avec des lotissements et des villas, équipés de serrures multipoints, de portails et de portes de garage.",
+            "Dans ces maisons avec jardin, les accès secondaires (garage, buanderie, portillon) sont souvent moins protégés que la porte d'entrée : nous vous aidons à les sécuriser sans tout changer.",
+        ],
+        'secteurs': ['Village', 'Quartiers résidentiels', 'Lotissements', 'Garrigue et collines'],
+        'voisines': ['Les Angles', 'Villeneuve-lès-Avignon', 'Saze', 'Pujaut', 'Domazan'],
+        'faq': [
+            ("Intervenez-vous à Rochefort-du-Gard alors que la commune est dans le Gard ?",
+             "Oui. Rochefort-du-Gard est à quelques minutes des Angles et d'Avignon : nous y intervenons aux mêmes tarifs, déplacement inclus."),
+        ],
+    },
+    {
+        'slug': 'serrurier-chateaurenard', 'nom': 'Châteaurenard', 'a': 'à Châteaurenard', 'cp': '13160', 'dep': 'Bouches-du-Rhône',
+        'geo': (43.8822, 4.8542),
+        'lead': "Porte claquée, clé perdue ou serrure forcée à Châteaurenard ? Juste au sud d'Avignon, de l'autre côté de la Durance, notre serrurier intervient chez vous 24h/24 et 7j/7.",
+        'intro': [
+            "Châteaurenard se trouve à quelques kilomètres au sud d'Avignon, de l'autre côté de la Durance. La commune est dans les Bouches-du-Rhône, mais elle fait partie de notre secteur habituel, comme les communes voisines d'Avignon.",
+            "Ouverture de porte, changement de serrure ou de cylindre, blindage, réparation après effraction : les tarifs sont les mêmes qu'à Avignon, déplacement inclus, et vous sont annoncés au téléphone avant le départ du serrurier.",
+        ],
+        'habitat': [
+            "Au pied de la colline et des tours de son château, le centre de Châteaurenard compte des maisons de ville et des immeubles anciens aux portes en bois. Autour, les lotissements, les villas et les mas de la plaine sont équipés de serrures multipoints, de portails et de portes de garage.",
+            "La ville vit aussi au rythme de son grand marché de fruits et légumes et de ses entreprises agricoles et de transport : nous intervenons pour les entrepôts, les hangars et les bureaux, en dehors des heures d'activité si nécessaire.",
+        ],
+        'secteurs': ['Centre-ville', 'Colline du château', 'Quartiers résidentiels', "Zones d'activités", 'Mas et plaine'],
+        'voisines': ['Avignon', 'Rognonas', 'Noves', 'Eyragues', 'Barbentane'],
+        'faq': [
+            ("Intervenez-vous à Châteaurenard alors que la commune est dans les Bouches-du-Rhône ?",
+             "Oui. Châteaurenard est juste au sud d'Avignon, notre point de départ : nous y intervenons aux mêmes tarifs, déplacement inclus."),
+        ],
+    },
+    {
+        'slug': 'serrurier-mazan', 'nom': 'Mazan', 'a': 'à Mazan', 'cp': '84380', 'geo': (44.0567, 5.1269),
+        'lead': "Porte claquée, serrure grippée ou clé perdue à Mazan ? Entre Carpentras et le Ventoux, notre serrurier intervient chez vous 7j/7.",
+        'intro': [
+            "Mazan se trouve à l'est de Carpentras, sur la route du mont Ventoux. Nous y intervenons pour l'ouverture de porte, le changement de serrure ou de cylindre, le blindage et le dépannage de volets roulants, dans le village comme dans les hameaux et les mas alentour.",
+            "Le prix est annoncé au téléphone avant le déplacement, sans frais cachés, et une facture détaillée vous est remise.",
+        ],
+        'habitat': [
+            "Le vieux village, avec ses ruelles et ses maisons de pierre, compte de nombreuses portes anciennes aux serrures d'origine. Autour, les lotissements et les maisons individuelles sont équipés de serrures multipoints et de portails.",
+            "Dans la campagne, entre vignes et vergers, les mas et les résidences secondaires sont parfois isolés : nous y renforçons les portes principales et changeons les cylindres entre deux saisons de location.",
+        ],
+        'secteurs': ['Vieux village', 'Lotissements', 'Hameaux', 'Mas et campagne'],
+        'voisines': ['Carpentras', 'Caromb', 'Bédoin', 'Malemort-du-Comtat', 'Villes-sur-Auzon'],
+        'faq': [],
+    },
+    {
+        'slug': 'serrurier-aubignan', 'nom': 'Aubignan', 'a': 'à Aubignan', 'cp': '84810', 'geo': (44.0989, 5.0256),
+        'lead': "Clé perdue, porte claquée ou serrure forcée à Aubignan ? Au nord de Carpentras, au pied des Dentelles de Montmirail, notre serrurier intervient chez vous 24h/24.",
+        'intro': [
+            "Aubignan se trouve au nord de Carpentras, sur la route des Dentelles de Montmirail. Nous y intervenons régulièrement pour l'ouverture de porte, le changement de serrure ou de cylindre, le blindage et la réparation après effraction.",
+            "Le tarif est annoncé avant le départ du serrurier et confirmé sur place avant de commencer.",
+        ],
+        'habitat': [
+            "Le centre du village, avec ses maisons anciennes et ses ruelles, côtoie des quartiers résidentiels plus récents et des maisons individuelles entourées de vignes. Les portes récentes sont généralement équipées de serrures multipoints, les plus anciennes de serrures en applique.",
+            "Nous intervenons aussi pour les domaines viticoles et les entreprises de la commune : portes de cave, de bureau ou d'entrepôt, cylindres à changer après la saison.",
+        ],
+        'secteurs': ['Centre du village', 'Quartiers résidentiels', 'Domaines viticoles', 'Campagne'],
+        'voisines': ['Carpentras', 'Loriol-du-Comtat', 'Sarrians', 'Beaumes-de-Venise', 'Caromb'],
+        'faq': [],
+    },
+    {
+        'slug': 'serrurier-jonquieres', 'nom': 'Jonquières', 'a': 'à Jonquières', 'cp': '84150', 'geo': (44.1150, 4.9000),
+        'lead': "Porte claquée, clé cassée ou serrure bloquée à Jonquières ? À l'est d'Orange, notre serrurier se déplace chez vous 24h/24 et 7j/7.",
+        'intro': [
+            "Jonquières se trouve à l'est d'Orange, entre Courthézon, Camaret-sur-Aigues et Violès. Nous y intervenons pour l'ouverture de porte, le changement de serrure ou de cylindre, le blindage et la mise en sécurité après cambriolage.",
+            "Comme partout dans le Vaucluse, le prix est annoncé au téléphone avant le déplacement, déplacement inclus.",
+        ],
+        'habitat': [
+            "Le centre ancien, avec son église et ses maisons de village, est entouré de quartiers résidentiels qui se sont beaucoup étendus. Les maisons individuelles y sont équipées de serrures multipoints, de portails et de portes de garage.",
+            "Dans la plaine, entre vignes et cultures, les mas et les exploitations ont leurs propres besoins : portes de hangar, ateliers, portails à cylindre exposés aux intempéries.",
+        ],
+        'secteurs': ['Centre ancien', 'Quartiers résidentiels', 'Lotissements', 'Plaine et exploitations'],
+        'voisines': ['Orange', 'Courthézon', 'Camaret-sur-Aigues', 'Violès', 'Sarrians'],
+        'faq': [],
+    },
+    {
+        'slug': 'serrurier-gordes', 'nom': 'Gordes', 'a': 'à Gordes', 'cp': '84220', 'geo': (43.9114, 5.2003),
+        'lead': "Porte bloquée, clé perdue ou serrure forcée à Gordes ? Dans le village perché comme dans les mas et les villas des alentours, notre serrurier intervient 7j/7.",
+        'intro': [
+            "Gordes, perché face au Luberon, est l'un des villages les plus visités du Vaucluse. Nous y intervenons pour l'ouverture de porte, le changement de serrure ou de cylindre, le blindage et la réparation après effraction, dans le village, les hameaux et les mas des alentours.",
+            "Le prix est annoncé au téléphone avant le déplacement, déplacement inclus, et une facture détaillée vous est remise.",
+        ],
+        'habitat': [
+            "Les maisons du village, en pierre, ont des portes épaisses et souvent anciennes, qui méritent une ouverture fine et des serrures adaptées. Sur le plateau et dans la plaine, les mas restaurés et les villas avec piscine sont souvent des résidences secondaires ou des locations saisonnières.",
+            "Pour ces maisons, souvent inoccupées une partie de l'année, nous conseillons une porte principale renforcée, une serrure multipoints, des cylindres certifiés et une vérification de tous les accès avant chaque fermeture.",
+        ],
+        'secteurs': ['Village perché', 'Hameaux', 'Mas et villas', 'Plateau et plaine'],
+        'voisines': ['Roussillon', 'Joucas', 'Murs', 'Goult', "Cabrières-d'Avignon"],
+        'faq': [
+            ("Pouvez-vous intervenir dans une villa de Gordes en l'absence du propriétaire ?",
+             "Oui, si une personne de confiance, un gardien ou une conciergerie nous ouvre l'accès. Le prix est annoncé au téléphone et la facture est établie au nom du propriétaire."),
+        ],
+    },
+    {
         'slug': 'serrurier-saint-saturnin-les-avignon', 'nom': 'Saint-Saturnin-lès-Avignon', 'a': 'à Saint-Saturnin-lès-Avignon', 'cp': '84450',
         'geo': (43.9542, 4.9258),
         'lead': "Porte claquée, serrure forcée ou clé perdue à Saint-Saturnin-lès-Avignon ? Dans le Grand Avignon, notre serrurier intervient rapidement chez vous, de jour comme de nuit.",
@@ -531,6 +632,12 @@ URGENCES = {
     'serrurier-bedarrides': "Une clé perdue en rentrant tard, une porte bloquée un jour férié : nous intervenons à Bédarrides de jour comme de nuit, au prix annoncé avant le départ.",
     'serrurier-chateauneuf-du-pape': "Une porte claquée un soir de vendanges, une clé cassée un dimanche : nous intervenons à Châteauneuf-du-Pape 7j/7, avec un tarif annoncé avant le déplacement.",
     'serrurier-courthezon': "Clé cassée dans la serrure un soir, porte forcée pendant un week-end : nous intervenons à Courthézon à toute heure, avec un tarif annoncé au téléphone avant le déplacement.",
+    'serrurier-rochefort-du-gard': "Clé perdue en rentrant d'Avignon tard le soir, porte claquée un dimanche : nous intervenons à Rochefort-du-Gard à toute heure, avec un tarif annoncé avant le départ.",
+    'serrurier-chateaurenard': "Une porte claquée tôt le matin, une clé cassée un dimanche : nous intervenons à Châteaurenard de jour comme de nuit, avec un prix annoncé avant de traverser la Durance.",
+    'serrurier-mazan': "Porte claquée un soir d'hiver, clé cassée dans une serrure gelée au pied du Ventoux : nous intervenons à Mazan de jour comme de nuit, au tarif annoncé avant le déplacement.",
+    'serrurier-aubignan': "Une porte claquée en rentrant des vendanges, une clé perdue un jour férié : nous intervenons à Aubignan à toute heure, avec un prix annoncé au téléphone.",
+    'serrurier-jonquieres': "Une porte claquée un soir de semaine, une serrure forcée pendant les vacances : nous intervenons à Jonquières de jour comme de nuit, avec un tarif annoncé avant le départ.",
+    'serrurier-gordes': "Un voyageur bloqué devant une villa un samedi soir, une clé cassée dans une vieille serrure du village : nous intervenons à Gordes 7j/7, avec un prix annoncé avant le déplacement.",
 }
 
 # Contenu local supplémentaire : un conseil propre à chaque ville (titre, paragraphe)
@@ -585,6 +692,18 @@ PLUS = {
         "Dans les ruelles en pente du vieux village, les portes en bois massif ont souvent des serrures en applique ou à larder d'origine. Une ouverture fine permet de les ouvrir sans abîmer le bois, et une serrure qui force peut souvent être réparée plutôt que remplacée. Quand le remplacement s'impose, nous choisissons un modèle adapté à la porte pour en préserver le caractère."),
     'serrurier-courthezon': ("Portes anciennes du centre de Courthézon",
         "À l'intérieur des remparts, les maisons de village ont souvent des portes épaisses et des serrures anciennes. Une clé qui accroche ou une serrure qui force annonce souvent une panne : mieux vaut intervenir avant que la clé ne casse. Un nettoyage, un réglage de la gâche ou le remplacement d'une pièce suffisent parfois, pour un coût bien inférieur à celui d'une serrure neuve."),
+    'serrurier-rochefort-du-gard': ("Villas et lotissements de Rochefort-du-Gard",
+        "Les maisons récentes de Rochefort-du-Gard sont souvent livrées avec des cylindres standards, dont les clés se copient facilement. Un cylindre de sécurité avec carte de propriété empêche toute copie sans votre accord et résiste mieux au crochetage. Il se pose sur la serrure existante, sans modifier la porte, et peut être installé juste après une ouverture si vous êtes bloqué dehors."),
+    'serrurier-chateaurenard': ("Entrepôts et locaux d'activité à Châteaurenard",
+        "Avec ses nombreuses entreprises de fruits et légumes, de transport et de logistique, Châteaurenard compte beaucoup d'entrepôts, de hangars et de bureaux. Lors du départ d'un salarié ou d'un changement d'équipe, remplacer les cylindres permet de garder le contrôle des accès. Nous posons aussi des cylindres qui s'ouvrent avec la même clé, pour simplifier les trousseaux des équipes."),
+    'serrurier-mazan': ("Serrures extérieures et froid du Ventoux",
+        "Au pied du Ventoux, les nuits d'hiver peuvent être froides, et les cylindres de portail ou de garage exposés à l'humidité finissent par gripper ou geler. Un lubrifiant sec appliqué à l'automne et un cache de protection évitent la plupart des pannes. Quand le cylindre est oxydé, nous le remplaçons par un modèle conçu pour l'extérieur."),
+    'serrurier-aubignan': ("Maisons entre vignes et village",
+        "Autour d'Aubignan, beaucoup de maisons individuelles ont un portail, une porte de garage et un portillon, chacun avec sa clé. Nous pouvons harmoniser les cylindres pour qu'une seule clé ouvre plusieurs portes, et remplacer en priorité celui qui force ou qui a souffert des intempéries."),
+    'serrurier-jonquieres': ("Emménager dans une maison récente à Jonquières",
+        "Les nouveaux quartiers de Jonquières accueillent de nombreuses familles. En emménageant, personne ne sait vraiment combien de clés ont circulé : constructeur, ancien propriétaire, agence. Remplacer le cylindre de la porte d'entrée dès l'arrivée coûte peu et règle la question ; profitez-en pour vérifier ceux du garage et du portillon."),
+    'serrurier-gordes': ("Le village perché : accès et stationnement",
+        "Dans les ruelles en pente du village, l'accès en voiture est limité et le stationnement difficile, surtout en saison. Indiquez-nous au téléphone l'adresse exacte et l'accès le plus simple : le serrurier se gare au plus près et termine à pied avec son matériel, sans que cela change le prix annoncé."),
 }
 
 # FAQ locale ajoutée aux villes qui n'en ont pas encore
@@ -690,6 +809,24 @@ GUIDE = {
     'serrurier-pertuis': ("Le pays d'Aigues et le sud Luberon", [
         "Depuis Pertuis, nous intervenons dans les villages du pays d'Aigues : La Tour-d'Aigues, Villelaure, Ansouis, Cadenet, Mirabeau, Grambois et leurs hameaux. Beaucoup de maisons de village y ont des portes anciennes, tandis que les nouveaux quartiers sont équipés de portes récentes à serrure multipoints.",
         "Pertuis est l'une des villes les plus éloignées d'Avignon dans notre secteur : pour une urgence, l'heure d'arrivée estimée vous est donnée au téléphone, et pour un changement de serrure ou un blindage, nous fixons un rendez-vous à votre convenance."]),
+    'serrurier-rochefort-du-gard': ("Garrigue, maisons isolées et résidences secondaires", [
+        "Sur les hauteurs, certaines maisons sont isolées dans la garrigue, et quelques-unes restent inoccupées une partie de l'année. Pour ces habitations, nous conseillons une serrure multipoints sur la porte principale, des cornières anti-pince et une vérification régulière des volets et des accès secondaires.",
+        "Indiquez-nous au téléphone l'adresse précise et un point de repère, surtout la nuit : le serrurier trouvera la maison plus vite."]),
+    'serrurier-chateaurenard': ("Maisons et mas de la plaine", [
+        "Dans la plaine autour de Châteaurenard, beaucoup de maisons sont entourées de terrains et fermées par un portail. Les cylindres de portail et de portillon, exposés au soleil, à la pluie et à la poussière, finissent par gripper : un modèle adapté à l'extérieur, protégé par un cache, dure bien plus longtemps.",
+        "Pour la porte principale, une serrure multipoints et un cylindre certifié rendent l'effraction beaucoup plus longue. Nous faisons le tour des accès avec vous et vous remettons un devis, sans engagement."]),
+    'serrurier-mazan': ("Gîtes et locations autour de Mazan", [
+        "Entre Carpentras et le Ventoux, de nombreuses maisons sont louées aux randonneurs et aux cyclistes pendant la belle saison. Les clés y changent souvent de main : un cylindre avec carte de propriété permet de garder la maîtrise des doubles, et un changement de cylindre en fin de saison reste la solution la plus simple après une perte.",
+        "Nous intervenons à la demande des propriétaires comme des gestionnaires, avec une facture établie au nom de la personne qui règle l'intervention."]),
+    'serrurier-aubignan': ("Dentelles de Montmirail et villages voisins", [
+        "Depuis Aubignan, nous intervenons aussi à Beaumes-de-Venise, Sarrians, Loriol-du-Comtat, Caromb et dans les villages au pied des Dentelles de Montmirail, aux mêmes tarifs que dans tout le Vaucluse.",
+        "Pour une urgence, l'heure d'arrivée estimée vous est donnée au téléphone. Pour un changement de serrure ou la pose d'une serrure multipoints, nous fixons un créneau qui vous arrange, en semaine comme le week-end."]),
+    'serrurier-jonquieres': ("Entre Orange et le Comtat", [
+        "Jonquières est à la jonction du Haut-Vaucluse et du Comtat Venaissin. Depuis la commune, nous intervenons aussi à Camaret-sur-Aigues, Violès, Sarrians, Courthézon et Orange, aux mêmes tarifs que dans le reste du département.",
+        "Pour les exploitations agricoles et les entreprises, nous changeons les cylindres des hangars et des ateliers et sécurisons les portes après une tentative d'effraction, en dehors des heures de travail si nécessaire."]),
+    'serrurier-gordes': ("Résidences secondaires et locations saisonnières", [
+        "Beaucoup de maisons autour de Gordes sont louées à la semaine ou confiées à des conciergeries. Les clés y changent souvent de main : un cylindre avec carte de propriété garantit qu'aucune copie ne peut être faite sans votre accord, et un changement de cylindre après chaque changement de gestionnaire reste la solution la plus sûre.",
+        "Avant de fermer la maison pour l'hiver, faites vérifier les serrures, les volets roulants et les accès secondaires : une serrure qui force se répare plus facilement à l'automne qu'en urgence au printemps."]),
 }
 
 # Questions locales supplémentaires
@@ -722,6 +859,18 @@ FAQ_LOCALES = {
         "Oui, à Courthézon, Caderousse, Bédarrides et dans toutes les communes entre Avignon et Orange, aux mêmes tarifs, déplacement inclus.")],
     'serrurier-courthezon': [("Intervenez-vous dans les domaines viticoles de Courthézon ?",
         "Oui, pour les portes de chai, de cave, de bureau et de boutique : ouverture, changement de cylindres et sécurisation après une tentative d'effraction.")],
+    'serrurier-rochefort-du-gard': [("Intervenez-vous à Saze, Pujaut et Domazan ?",
+        "Oui, comme dans toutes les communes autour de Rochefort-du-Gard et des Angles, aux mêmes tarifs que dans le reste de notre secteur.")],
+    'serrurier-chateaurenard': [("Intervenez-vous à Rognonas, Noves et Eyragues ?",
+        "Oui, comme dans toutes les communes entre Avignon et Châteaurenard, aux mêmes tarifs, déplacement inclus.")],
+    'serrurier-mazan': [("Intervenez-vous à Caromb, Bédoin et Malemort-du-Comtat ?",
+        "Oui, comme dans tous les villages autour de Mazan et du Ventoux, aux mêmes tarifs que dans le reste du Vaucluse.")],
+    'serrurier-aubignan': [("Intervenez-vous dans les caves et domaines autour d'Aubignan ?",
+        "Oui : portes de cave, de chai, de bureau et de boutique, changement de cylindres et sécurisation après une tentative d'effraction.")],
+    'serrurier-jonquieres': [("Intervenez-vous à Camaret-sur-Aigues et Violès ?",
+        "Oui, ainsi que dans toutes les communes autour de Jonquières et d'Orange, aux mêmes tarifs, déplacement inclus.")],
+    'serrurier-gordes': [("Intervenez-vous à Roussillon, Joucas et Goult ?",
+        "Oui, comme dans tous les villages autour de Gordes et du Luberon, aux mêmes tarifs que dans le reste du Vaucluse.")],
 }
 
 # Avignon : un paragraphe par grand secteur de la ville
@@ -1054,6 +1203,90 @@ SERVICES = [
     },
 ]
 
+# Pages de service propres à Avignon (même gabarit que les services, rattachées à la page Avignon)
+SERVICES_AVIGNON = [
+    {
+        'slug': 'ouverture-de-porte-avignon', 'nom': 'Ouverture de porte Avignon', 'parent': 'serrurier-avignon',
+        'h1': 'Ouverture de porte à Avignon<br><span>dès 90 € TTC, 24h/24</span>',
+        'titre': 'Ouverture de porte Avignon – Porte claquée dès 90 € TTC, 24h/24',
+        'desc': "Porte claquée ou fermée à clé à Avignon ? Ouverture sans casse, intra-muros, Montfavet et tous les quartiers, dès 90 € TTC, prix annoncé avant. ☎ " + TEL,
+        'lead': "Porte claquée en sortant chercher le courrier, clés oubliées dans un appartement de l'intra-muros, serrure bloquée à Montfavet : notre serrurier part d'Avignon et ouvre votre porte, en privilégiant toujours les techniques sans casse.",
+        'sections': [
+            ("Ouvrir une porte à Avignon : ce qui change selon le quartier", [
+                "Avignon est notre point de départ, mais les portes ne se ressemblent pas d'un quartier à l'autre. Dans l'intra-muros, les immeubles anciens ont des portes palières en bois massif, souvent équipées de serrures en applique ou à larder d'origine. Ces portes se prêtent bien à l'ouverture fine, à condition de prendre le temps de ne pas marquer le bois.",
+                "À Saint-Ruf, Monclar ou Champfleury, les copropriétés des années 1960 à 1980 ont plutôt des portes à serrure 3 points. À Montfavet, à Agroparc ou sur l'île de la Barthelasse, nous intervenons surtout sur des portes de maison, des portails et des portes de garage. Les informations que vous nous donnez au téléphone nous permettent de préparer le bon matériel avant d'arriver."]),
+            ("Porte claquée ou porte fermée à clé : les tarifs à Avignon", [
+                "Une porte claquée, retenue seulement par le pêne demi-tour, s'ouvre généralement en quelques minutes sans toucher à la serrure : 90 € TTC avant 18h, 150 € TTC après 18h et 210 € TTC après 22h, le week-end et les jours fériés. Une porte fermée à clé demande plus de travail : 130 € TTC avant 18h, 210 € TTC après 18h et 290 € TTC après 22h, le week-end et les jours fériés.",
+                "Ces prix sont les mêmes dans tout Avignon, de l'intra-muros à Montfavet : le déplacement est inclus, sans frais de diagnostic ajoutés sur place."]),
+            ("L'intra-muros : stationnement et accès", [
+                "Rues piétonnes, places réservées, circulation dense en été : intervenir à l'intérieur des remparts demande un peu d'organisation. Le serrurier se gare au plus près, puis termine à pied avec son matériel. Pour gagner du temps, indiquez-nous l'adresse exacte, l'étage, le code ou l'interphone de l'immeuble et un point de repère.",
+                "Pendant le Festival, en juillet, l'accès au centre est plus long, surtout le soir : l'heure d'arrivée estimée vous est donnée au téléphone en tenant compte de la circulation."]),
+            ("Comment se passe l'ouverture", ['liste',
+                f"Vous appelez le {TEL} et décrivez la situation : adresse, type de porte, porte claquée ou fermée à clé.",
+                "Le prix vous est annoncé au téléphone, déplacement compris, avec l'heure d'arrivée estimée.",
+                "Sur place, le serrurier confirme le tarif, puis ouvre la porte en commençant toujours par les techniques non destructives.",
+                "Une fois la porte ouverte, une pièce d'identité et un justificatif de domicile vous sont demandés.",
+                "Vous recevez une facture détaillée, utile si votre assurance prend en charge l'intervention."]),
+            ("Après l'ouverture : faut-il changer quelque chose ?", [
+                "Dans la grande majorité des cas, non : après une porte claquée, la serrure fonctionne normalement. Si vos clés ont été perdues ou volées, nous vous conseillons en revanche de remplacer le cylindre, surtout si elles étaient accompagnées d'un document portant votre adresse. Le remplacement peut être fait dans la foulée, avec un prix annoncé avant la pose.",
+                "Si la porte est ancienne et que la serrure force depuis un moment, c'est aussi le bon moment pour la faire réviser : un nettoyage ou un réglage suffit parfois à éviter la prochaine panne."]),
+            ("Autour d'Avignon, au même tarif", [
+                "Nous ouvrons aussi les portes au même tarif dans les communes voisines : Le Pontet, Vedène, Morières-lès-Avignon, Saint-Saturnin-lès-Avignon, Entraigues-sur-la-Sorgue et Sorgues, au sud à Châteaurenard, et de l'autre côté du Rhône à Villeneuve-lès-Avignon, aux Angles et à Rochefort-du-Gard."]),
+        ],
+        'faq': [
+            ("Combien coûte une ouverture de porte à Avignon ?",
+             "90 € TTC pour une porte claquée et 130 € TTC pour une porte fermée à clé avant 18h, déplacement inclus. Des majorations s'appliquent après 18h, après 22h, le week-end et les jours fériés."),
+            ("Pouvez-vous ouvrir une porte ancienne de l'intra-muros sans l'abîmer ?",
+             "Oui, c'est notre priorité. Nous utilisons des techniques d'ouverture fine adaptées aux serrures en applique et aux portes en bois massif."),
+            ("Intervenez-vous la nuit à Avignon ?",
+             "Oui, 24h/24 et 7j/7. Le tarif de nuit vous est annoncé au téléphone avant le départ du serrurier."),
+            ("En combien de temps arrivez-vous dans l'intra-muros ?",
+             "Avignon est notre point de départ. L'heure d'arrivée estimée vous est donnée au téléphone selon le quartier, l'heure et la circulation."),
+        ],
+        'faits': [('Porte claquée', 'dès 90 € TTC'), ('Porte fermée à clé', 'dès 130 € TTC'), ('Départ', 'Avignon'), ('Disponibilité', '24h/24 – 7j/7')],
+    },
+    {
+        'slug': 'changement-serrure-avignon', 'nom': 'Changement de serrure Avignon', 'parent': 'serrurier-avignon',
+        'h1': 'Changement de serrure à Avignon<br><span>cylindre, 3 points, A2P</span>',
+        'titre': 'Changement de serrure Avignon – Cylindre, serrure 3 points, A2P',
+        'desc': "Changement de serrure ou de cylindre à Avignon : clés perdues, emménagement, location du Festival, serrure forcée. Applique, multipoints, A2P. ☎ " + TEL,
+        'lead': "Clés perdues, emménagement dans un appartement de l'intra-muros, location pendant le Festival ou serrure abîmée après une tentative d'effraction : nous changeons votre cylindre ou votre serrure à Avignon, avec un prix annoncé avant la pose.",
+        'sections': [
+            ("Les situations les plus fréquentes à Avignon", ['liste',
+                "Emménagement : vous ne savez pas combien de doubles ont circulé, surtout dans les logements loués depuis longtemps.",
+                "Location pendant le Festival : beaucoup de propriétaires changent le cylindre après la saison.",
+                "Clés perdues ou volées, en particulier avec un document portant l'adresse.",
+                "Serrure ancienne qui force dans un immeuble de l'intra-muros.",
+                "Tentative d'effraction : cylindre arraché ou serrure faussée."]),
+            ("Cylindre ou serrure complète ?", [
+                "Dans la plupart des cas, il suffit de changer le cylindre, la pièce dans laquelle entre la clé : les anciennes clés ne fonctionnent plus et la serrure reste en place. C'est la solution la plus rapide et la plus économique.",
+                "La serrure complète doit être remplacée quand son mécanisme est usé, cassé ou faussé, ou quand vous voulez passer à une serrure plus sûre, par exemple d'une serrure 1 point à une serrure 3 points. Sur les portes anciennes du centre, nous choisissons un modèle adapté aux dimensions de la porte, en applique ou à larder, pour ne pas la dénaturer."]),
+            ("Les portes anciennes de l'intra-muros", [
+                "Les portes palières en bois massif des immeubles du centre historique, autour de la place de l'Horloge, de la rue des Teinturiers ou du quartier de la Balance, ont souvent gardé leurs serrures d'origine. Elles ont du caractère, mais leurs clés sont parfois difficiles à reproduire et leurs mécanismes s'usent.",
+                "Quand c'est possible, nous réparons la serrure d'origine plutôt que de la remplacer. Sinon, nous posons une serrure neuve d'aspect discret, éventuellement complétée par un verrou de sûreté, sans modifier la porte."]),
+            ("Choisir le bon niveau de sécurité", [
+                "La certification A2P classe les serrures et les cylindres selon leur résistance à l'effraction : une étoile pour environ 5 minutes, deux étoiles pour environ 10 minutes, trois étoiles pour environ 15 minutes. En appartement en étage, une serrure 3 points et un cylindre une étoile offrent déjà une bonne protection. En rez-de-chaussée, au dernier étage ou en maison, visez plutôt deux étoiles.",
+                "Pour une location saisonnière, un cylindre livré avec une carte de propriété est un vrai plus : personne ne peut faire reproduire vos clés sans cette carte."]),
+            ("Prix et déroulement", [
+                "Le prix d'un changement de serrure ou de cylindre dépend du modèle, de la marque et du niveau de sécurité choisi. Nous vous donnons une estimation au téléphone, puis un devis précis sur place, avant toute intervention. Si vous êtes bloqué dehors, l'ouverture de porte (dès 90 € TTC avant 18h) et le changement de cylindre peuvent être faits dans la même intervention.",
+                "Pour un changement planifié, nous convenons ensemble d'un créneau en journée, sans majoration horaire. Vous recevez vos nouvelles clés, la carte de propriété du cylindre s'il en a une, et une facture détaillée."]),
+            ("Propriétaires, agences et syndics", [
+                "Nous intervenons à la demande des propriétaires bailleurs, des agences immobilières et des syndics d'Avignon, en présence du locataire ou d'une personne autorisée. La facture est établie au nom de la personne qui règle l'intervention."]),
+        ],
+        'faq': [
+            ("Combien coûte un changement de cylindre à Avignon ?",
+             "Le prix dépend du modèle et du niveau de sécurité. Nous vous donnons une estimation au téléphone et un devis précis sur place, avant toute intervention."),
+            ("Faut-il changer la serrure après avoir loué mon logement pendant le Festival ?",
+             "Changer le cylindre suffit le plus souvent : les clés qui ont circulé ne fonctionnent plus. C'est rapide et cela ne touche pas à la porte."),
+            ("Pouvez-vous changer une serrure ancienne sans abîmer la porte ?",
+             "Oui. Nous réparons d'abord la serrure d'origine quand c'est possible, sinon nous posons un modèle adapté aux dimensions de la porte."),
+            ("Intervenez-vous le jour même ?",
+             "Pour une urgence, oui, 24h/24. Pour un changement planifié, nous fixons un créneau qui vous arrange."),
+        ],
+        'faits': [('Cylindre', 'sur devis'), ('Serrures', 'applique, 3 points, A2P'), ('Devis', 'avant la pose'), ('Zone', 'Avignon et alentours')],
+    },
+]
+
 # Page « Tarifs » : même gabarit que les services, mais hors de la liste des prestations
 TARIFS = {
     'slug': 'tarifs-serrurier', 'nom': 'Tarifs',
@@ -1262,7 +1495,9 @@ def local_html(v, root):
     if v['slug'] in GUIDE:
         t, ps = GUIDE[v['slug']]
         plus += f'          <h3>{e(t)}</h3>\n' + ''.join(f'          <p>{e(p)}</p>\n' for p in ps)
-    urgence = (f' Tout savoir sur notre <a href="{root}serrurier-urgence-avignon/">serrurier en urgence à Avignon 24h/24</a>.'
+    urgence = (f' Voir aussi nos pages <a href="{root}serrurier-urgence-avignon/">serrurier en urgence à Avignon 24h/24</a>, '
+               f'<a href="{root}ouverture-de-porte-avignon/">ouverture de porte à Avignon</a> et '
+               f'<a href="{root}changement-serrure-avignon/">changement de serrure à Avignon</a>.'
                if v['nom'] == 'Avignon' else '')
     return f'''  <!-- ========== LOCAL ========== -->
   <section id="secteur" class="alt">
@@ -1334,11 +1569,22 @@ def quartiers_html():
 # Accueil : présentation du serrurier et des secteurs du département
 SECTEURS = [
     ('Avignon et le Grand Avignon', ['Avignon', 'Le Pontet', 'Vedène', 'Morières-lès-Avignon', 'Saint-Saturnin-lès-Avignon', 'Entraigues-sur-la-Sorgue', 'Sorgues']),
-    ("De l'autre côté du Rhône", ['Villeneuve-lès-Avignon', 'Les Angles']),
-    ('Le Comtat Venaissin', ['Carpentras', 'Monteux', 'Pernes-les-Fontaines', "L'Isle-sur-la-Sorgue", 'Le Thor', 'Châteauneuf-de-Gadagne']),
-    ('Le Haut-Vaucluse', ['Orange', 'Courthézon', 'Châteauneuf-du-Pape', 'Bédarrides', 'Bollène', 'Vaison-la-Romaine', 'Valréas']),
-    ('Le Luberon et la Durance', ['Cavaillon', 'Caumont-sur-Durance', 'Apt', 'Pertuis']),
+    ("De l'autre côté du Rhône", ['Villeneuve-lès-Avignon', 'Les Angles', 'Rochefort-du-Gard']),
+    ('Au sud de la Durance', ['Châteaurenard']),
+    ('Le Comtat Venaissin', ['Carpentras', 'Monteux', 'Pernes-les-Fontaines', 'Mazan', 'Aubignan', "L'Isle-sur-la-Sorgue", 'Le Thor', 'Châteauneuf-de-Gadagne']),
+    ('Le Haut-Vaucluse', ['Orange', 'Courthézon', 'Jonquières', 'Châteauneuf-du-Pape', 'Bédarrides', 'Bollène', 'Vaison-la-Romaine', 'Valréas']),
+    ('Le Luberon et la Durance', ['Cavaillon', 'Caumont-sur-Durance', 'Gordes', 'Apt', 'Pertuis']),
 ]
+
+# Page « Zones d'intervention » : un paragraphe par secteur
+SECTEURS_TEXTES = {
+    'Avignon et le Grand Avignon': "Avignon est notre point de départ : c'est là que nous arrivons le plus vite. Nous intervenons dans tous ses quartiers, de l'intra-muros à Montfavet, et dans les communes de l'agglomération, où l'on trouve aussi bien des copropriétés et des immeubles anciens que des lotissements récents et des zones d'activités.",
+    "De l'autre côté du Rhône": "Villeneuve-lès-Avignon, Les Angles et Rochefort-du-Gard sont dans le Gard, mais à quelques minutes d'Avignon par les ponts du Rhône. Nous y intervenons aussi souvent qu'en ville, aux mêmes tarifs, dans les centres anciens comme dans les villas des hauteurs.",
+    'Au sud de la Durance': "Juste au sud d'Avignon, de l'autre côté de la Durance, Châteaurenard fait partie de notre secteur habituel. Ses entrepôts, ses commerces et les mas de la plaine ont leurs propres besoins, que nous connaissons bien.",
+    'Le Comtat Venaissin': "Entre Avignon, Carpentras et le Ventoux, le Comtat Venaissin mêle centres anciens aux portes d'origine, villages de caractère et maisons de campagne. Nous y intervenons chaque jour, de L'Isle-sur-la-Sorgue à Mazan, avec des délais annoncés au téléphone.",
+    'Le Haut-Vaucluse': "D'Orange à Valréas, en passant par les vignobles de Châteauneuf-du-Pape et les villages au pied des Dentelles, le Haut-Vaucluse est plus étendu. Pour une urgence, l'heure d'arrivée estimée vous est donnée au téléphone ; pour un changement de serrure, nous fixons un rendez-vous.",
+    'Le Luberon et la Durance': "Cavaillon, Gordes, Apt, Pertuis : le Luberon compte de nombreux mas, bastides et résidences secondaires, souvent inoccupés une partie de l'année. Nous y renforçons les portes, changeons les cylindres entre deux saisons et intervenons en urgence 7j/7.",
+}
 
 
 def presentation_html():
@@ -1427,7 +1673,8 @@ def page(root, valeurs, sections, titre, desc, url, ld, robots='index, follow, m
         'ROOT': root, 'HOME': root or './', 'NAV': '', 'ANCRE': '', 'NB_VILLES': str(len(VILLES)), 'ENDPOINT': AGENDA_URL, 'TEL': TEL, 'TEL_HREF': TEL_HREF, 'EMAIL': EMAIL,
         'PIED_SERVICES': '\n'.join(f'          <li><a href="{root}{s["slug"]}/">{e(s["nom"])}</a></li>' for s in SERVICES)
                          + f'\n          <li><a href="{root}tarifs-serrurier/">Nos tarifs</a></li>',
-        'PIED_GUIDES': '\n'.join(f'          <li><a href="{root}conseils/{a["slug"]}/">{e(a["h1"])}</a></li>' for a in ARTICLES),
+        'PIED_GUIDES': '\n'.join(f'          <li><a href="{root}conseils/{a["slug"]}/">{e(a["h1"])}</a></li>' for a in ARTICLES[:6])
+                       + f'\n          <li><a href="{root}conseils/">Tous nos conseils →</a></li>',
         'PIED_VILLES': '\n'.join(f'          <li><a href="{root}{v["slug"]}/">Serrurier {e(v["nom"])}</a></li>' for v in VILLES),
     }
     commun.update(valeurs)
@@ -1567,7 +1814,7 @@ def article(a):
     ld = [
         entreprise_ld([{'@type': 'AdministrativeArea', 'name': 'Vaucluse'}]),
         {'@type': 'BlogPosting', 'headline': a['h1'], 'description': a['desc'], 'url': url, 'mainEntityOfPage': url,
-         'datePublished': DATE_CONSEILS, 'dateModified': DATE_CONSEILS, 'inLanguage': 'fr-FR', 'image': image,
+         'datePublished': a.get('date', DATE_CONSEILS), 'dateModified': a.get('date', DATE_CONSEILS), 'inLanguage': 'fr-FR', 'image': image,
          'wordCount': mots(a), 'articleSection': a['categorie'],
          'author': {'@type': 'Organization', 'name': NOM, 'url': SITE}, 'publisher': {'@id': SITE + '#entreprise'}},
         {'@type': 'BreadcrumbList', 'itemListElement': [
@@ -1587,7 +1834,7 @@ def article(a):
       <span class="badge"><span class="dot"></span>{e(a["categorie"])}</span>
       <h1>{e(a["h1"])}</h1>
       <p class="lead">{e(a["lead"])}</p>
-      <p class="article-meta">Mis à jour le {date_fr(DATE_CONSEILS)} · Lecture : {duree} min · Par l'équipe {NOM}</p>
+      <p class="article-meta">Mis à jour le {date_fr(a.get('date', DATE_CONSEILS))} · Lecture : {duree} min · Par l'équipe {NOM}</p>
     </div>
   </section>
 
@@ -1678,6 +1925,74 @@ def conseils_index():
     ecrire('conseils/index.html', page(root, valeurs, sections, 'Conseils de serrurier – Guides pratiques | Serrurier Vaucluse',
                                        "Porte claquée, clés perdues, arnaques, serrures A2P, cambriolage, locataire ou propriétaire : les guides pratiques de nos serruriers du Vaucluse.",
                                        url, ld))
+
+
+def zones_page():
+    root = '../'
+    url = SITE + 'zones-intervention/'
+    intro = [
+        f"{NOM} intervient dans tout le Vaucluse et dans les communes voisines d'Avignon, 24h/24 et 7j/7. Nos tarifs sont les mêmes partout, déplacement inclus : une porte claquée coûte 90 € TTC avant 18h et une porte fermée à clé 130 € TTC, avec des majorations le soir, la nuit, le week-end et les jours fériés.",
+        "Le département est vaste : il faut moins de temps pour rejoindre Le Pontet que Valréas ou Pertuis. C'est pourquoi nous vous donnons toujours, au téléphone, une heure d'arrivée estimée réaliste, en tenant compte de la distance depuis Avignon, de l'heure et de la circulation. Pour une intervention qui peut attendre, comme un changement de serrure ou un blindage, nous fixons un rendez-vous à votre convenance.",
+        f"Chaque ville ci-dessous a sa propre page, avec les quartiers desservis, les types de logements et de serrures que l'on y rencontre, les interventions les plus fréquentes et les réponses aux questions locales. Votre commune n'apparaît pas ? Appelez-nous au {TEL} : nous couvrons l'ensemble du département.",
+    ]
+    blocs = []
+    for titre, noms in SECTEURS:
+        cartes = []
+        for n in noms:
+            v = PAR_NOM[n]
+            dist = 'notre base' if n == 'Avignon' else f'≈ {km(AVIGNON, v["geo"]):.0f} km d\'Avignon'
+            cartes.append(f'          <a class="city-card" href="{root}{v["slug"]}/"><strong>Serrurier {e(n)}<em>{v["cp"]}</em></strong>'
+                          f'<span>{e(dist)} · {e(", ".join(v["secteurs"][:3]))}</span></a>')
+        blocs.append(f'''      <h2>{e(titre)}</h2>
+      <p>{e(SECTEURS_TEXTES[titre])}</p>
+      <div class="cities">
+{chr(10).join(cartes)}
+      </div>''')
+    faq = [
+        ("Vos tarifs changent-ils selon la ville ?",
+         "Non. Nos prix sont les mêmes dans toutes les communes de notre zone, déplacement inclus. Seules l'heure et le jour de l'intervention font varier le tarif, selon notre grille."),
+        ("Combien de temps faut-il pour arriver chez moi ?",
+         "Cela dépend de la distance depuis Avignon, de l'heure et de la circulation. L'heure d'arrivée estimée vous est toujours donnée au téléphone avant le départ du serrurier."),
+        ("Intervenez-vous en dehors du Vaucluse ?",
+         "Oui, dans les communes proches d'Avignon : Villeneuve-lès-Avignon, Les Angles et Rochefort-du-Gard dans le Gard, et Châteaurenard dans les Bouches-du-Rhône."),
+        ("Ma commune n'a pas de page, intervenez-vous quand même ?",
+         f"Oui, nous couvrons l'ensemble du Vaucluse. Appelez-nous au {TEL} pour connaître le délai d'intervention chez vous."),
+    ]
+    ld = [
+        entreprise_ld([{'@type': 'AdministrativeArea', 'name': 'Vaucluse'}] + [{'@type': 'City', 'name': v['nom']} for v in VILLES]),
+        {'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Serrurier Vaucluse', 'item': SITE},
+            {'@type': 'ListItem', 'position': 2, 'name': "Zones d'intervention", 'item': url}]},
+        faq_ld(faq),
+    ]
+    corps = f'''  <section class="page-hero">
+    <div class="container">
+        <nav class="crumbs" aria-label="Fil d'Ariane"><ol><li><a href="{root}">Serrurier Vaucluse</a></li><li aria-current="page">Zones d'intervention</li></ol></nav>
+      <span class="badge"><span class="dot"></span>{len(VILLES)} villes avec leur page</span>
+      <h1>Nos zones d'intervention dans le Vaucluse</h1>
+      <p class="lead">Avignon, le Grand Avignon, le Comtat Venaissin, le Haut-Vaucluse et le Luberon : un serrurier se déplace partout, aux mêmes tarifs, 24h/24 et 7j/7.</p>
+    </div>
+  </section>
+  <section id="liste-zones" class="alt">
+    <div class="container">
+      <div class="prose narrow zones-hub">
+{chr(10).join(f'        <p>{e(p)}</p>' for p in intro)}
+{chr(10).join(blocs)}
+      </div>
+    </div>
+  </section>
+'''
+    valeurs = {
+        'FIL': '', 'NAV': root,
+        'ZONES_H2': 'Toutes nos communes sur la carte', 'FOCUS': '',
+        'URGENCE_P': 'Appelez-nous, un serrurier part immédiatement vers vous.',
+        'FAQ_H2': "Questions sur nos zones d'intervention", 'FAQ_ITEMS': faq_html(faq),
+        'CONTACT_H2': 'Demandez une intervention ou un devis', 'CONTACT_ZONE': 'Tout le Vaucluse (84) et alentours', 'VILLE_EX': 'Avignon',
+    }
+    sections = [corps, bloc('zones'), bloc('urgence'), bloc('faq'), bloc('contact')]
+    ecrire('zones-intervention/index.html', page(root, valeurs, sections, "Zones d'intervention – Serrurier dans tout le Vaucluse",
+                                                f"Serrurier à Avignon, Carpentras, Orange, Cavaillon et dans {len(VILLES)} villes du Vaucluse et alentours : mêmes tarifs partout, 24h/24.",
+                                                url, ld))
 
 
 def service(s, info=False):
@@ -1797,10 +2112,10 @@ def donnees_html():
                        "répondons dans un délai d'un mois. Vous pouvez aussi adresser une réclamation à la CNIL (www.cnil.fr)."),
     ]
     tiers = ("Le site ne dépose aucun cookie et n'enregistre rien dans votre navigateur : il n'utilise ni mesure d'audience, "
-             "ni publicité, ni réseau social. Aucun bandeau de consentement n'est donc nécessaire. La police de caractères est "
-             "hébergée sur le site lui-même. Pour afficher l'animation 3D et la carte des zones, votre navigateur télécharge des "
-             "bibliothèques sur cdnjs (Cloudflare) et des fonds de carte chez Esri, qui reçoivent alors votre adresse IP, comme "
-             "l'hébergeur Netlify pour toute visite. Netlify est certifiée au Data Privacy Framework UE–États-Unis.")
+             "ni publicité, ni réseau social. Aucun bandeau de consentement n'est donc nécessaire. La police de caractères, "
+             "l'animation 3D et la carte fonctionnent avec des fichiers hébergés sur le site lui-même. Seuls les fonds de la carte "
+             "des zones sont chargés chez Esri, qui reçoit alors votre adresse IP, comme l'hébergeur Netlify pour toute visite. "
+             "Netlify est certifiée au Data Privacy Framework UE–États-Unis.")
     corps = '\n'.join(f'      <h3>{t}</h3>\n      <p>{p}</p>' for t, p in paras)
     return f'''      <h2 id="donnees">Données personnelles</h2>
 {corps}
@@ -1841,7 +2156,7 @@ def mentions():
 {donnees_html()}
 
       <h2>Propriété intellectuelle et crédits</h2>
-      <p>Les textes, photos d'interventions et le logo appartiennent à {NOM}. Toute reproduction sans autorisation est interdite. Police Space Grotesk sous licence SIL Open Font License. Fonds de carte © Esri, HERE, Garmin et les contributeurs OpenStreetMap.</p>
+      <p>Les textes, photos d'interventions et le logo appartiennent à {NOM}. Toute reproduction sans autorisation est interdite. Police Space Grotesk sous licence SIL Open Font License ; bibliothèques three.js (licence MIT) et Leaflet (licence BSD). Fonds de carte © Esri, HERE, Garmin et les contributeurs OpenStreetMap.</p>
     </div>
   </section>
 '''
@@ -1852,16 +2167,64 @@ def mentions():
                                                robots='noindex, follow', complet=False))
 
 
+def page_404():
+    # Servie par Netlify pour toute adresse inconnue : liens absolus depuis la racine du domaine
+    root = '/'
+    liens = [('Accueil', ''), ('Nos tarifs', 'tarifs-serrurier/'), ('Ouverture de porte', 'ouverture-de-porte/'),
+             ('Serrurier urgence Avignon', 'serrurier-urgence-avignon/'), ('Serrurier Avignon', 'serrurier-avignon/'),
+             ("Zones d'intervention", 'zones-intervention/'), ('Conseils de serrurier', 'conseils/')]
+    chips = '\n'.join(f'          <li><a href="{root}{u}">{e(n)}</a></li>' for n, u in liens)
+    corps = f'''  <section class="page-hero">
+    <div class="container">
+      <span class="badge"><span class="dot"></span>Erreur 404</span>
+      <h1>Cette page n'existe pas (ou plus)</h1>
+      <p class="lead">L'adresse a peut-être changé. Pas d'inquiétude : si vous êtes bloqué dehors, un serrurier reste joignable 24h/24 au {TEL}.</p>
+      <p class="hero-actions"><a href="{TEL_HREF}" class="btn btn-light"><svg><use href="#i-phone"/></svg>Appeler le {TEL}</a> <a href="{root}" class="btn btn-ghost">Revenir à l'accueil</a></p>
+    </div>
+  </section>
+  <section class="alt">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">Pages utiles</span><h2>Où voulez-vous aller ?</h2></div>
+      <ul class="chips chips-center">
+{chips}
+      </ul>
+    </div>
+  </section>
+'''
+    valeurs = {'FIL': '', 'NAV': root, 'ANCRE': root}
+    ecrire('404.html', page(root, valeurs, [corps, villes_html(root)], f'Page introuvable – {NOM}',
+                            f"Cette page n'existe pas. Serrurier joignable 24h/24 au {TEL}.", SITE + '404.html',
+                            [entreprise_ld([{'@type': 'AdministrativeArea', 'name': 'Vaucluse'}])], robots='noindex, follow', complet=False))
+
+
 def plan():
     jour = date.today().isoformat()
     urls = ([SITE] + [f'{SITE}{v["slug"]}/' for v in VILLES] + [f'{SITE}{s["slug"]}/' for s in SERVICES]
-            + [f'{SITE}{TARIFS["slug"]}/', f'{SITE}conseils/'] + [f'{SITE}conseils/{a["slug"]}/' for a in ARTICLES])
+            + [f'{SITE}{s["slug"]}/' for s in SERVICES_AVIGNON]
+            + [f'{SITE}{TARIFS["slug"]}/', f'{SITE}zones-intervention/', f'{SITE}conseils/'] + [f'{SITE}conseils/{a["slug"]}/' for a in ARTICLES])
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for i, u in enumerate(urls):
         xml.append(f'  <url><loc>{u}</loc><lastmod>{jour}</lastmod><priority>{"1.0" if i == 0 else "0.8"}</priority></url>')
     xml.append('</urlset>')
     ecrire('sitemap.xml', '\n'.join(xml) + '\n')
     ecrire('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /_outils/\n\nSitemap: {SITE}sitemap.xml\n')
+    # En-têtes Netlify : sécurité pour toutes les pages, cache long pour les fichiers qui ne changent jamais
+    ecrire('_headers', '''/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/img/*
+  Cache-Control: public, max-age=2592000
+''')
 
 
 if __name__ == '__main__':
@@ -1870,10 +2233,14 @@ if __name__ == '__main__':
         ville(v)
     for s in SERVICES:
         service(s)
+    for s in SERVICES_AVIGNON:
+        service(s)
     service(TARIFS, info=True)
+    zones_page()
     conseils_index()
     for a in ARTICLES:
         article(a)
     mentions()
+    page_404()
     plan()
-    print(f'{1 + len(VILLES) + len(SERVICES) + 2 + len(ARTICLES)} pages générées, sitemap.xml et robots.txt à jour.')
+    print(f'{1 + len(VILLES) + len(SERVICES) + len(SERVICES_AVIGNON) + 3 + len(ARTICLES)} pages générées, sitemap.xml et robots.txt à jour.')

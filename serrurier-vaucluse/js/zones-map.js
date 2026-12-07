@@ -20,6 +20,8 @@
     'Saint-Saturnin-lès-Avignon': 'serrurier-saint-saturnin-les-avignon', 'Châteauneuf-de-Gadagne': 'serrurier-chateauneuf-de-gadagne',
     'Caumont-sur-Durance': 'serrurier-caumont-sur-durance', 'Bédarrides': 'serrurier-bedarrides',
     'Châteauneuf-du-Pape': 'serrurier-chateauneuf-du-pape', 'Courthézon': 'serrurier-courthezon',
+    'Rochefort-du-Gard': 'serrurier-rochefort-du-gard', 'Châteaurenard': 'serrurier-chateaurenard', 'Mazan': 'serrurier-mazan',
+    'Aubignan': 'serrurier-aubignan', 'Jonquières': 'serrurier-jonquieres', 'Gordes': 'serrurier-gordes',
   };
   // [nom, lat, lng, type, description, page] — « city » = Grand Avignon, « near » = reste du département
   const POINTS = [
@@ -35,6 +37,12 @@
     ['Châteauneuf-de-Gadagne', 43.9275, 4.9417, 'near', 'Village perché entre Avignon et Le Thor.'],
     ['Caumont-sur-Durance', 43.8933, 4.9450, 'near', 'Entre la colline et la Durance, vers Cavaillon.'],
     ['Courthézon', 44.0878, 4.8836, 'near', 'Entre Orange et Châteauneuf-du-Pape.'],
+    ['Rochefort-du-Gard', 43.9761, 4.6894, 'city', 'À l’ouest des Angles, dans le Gard.'],
+    ['Châteaurenard', 43.8822, 4.8542, 'near', 'Au sud d’Avignon, de l’autre côté de la Durance.'],
+    ['Mazan', 44.0567, 5.1269, 'near', 'Entre Carpentras et le Ventoux.'],
+    ['Aubignan', 44.0989, 5.0256, 'near', 'Au pied des Dentelles de Montmirail.'],
+    ['Jonquières', 44.1150, 4.9000, 'near', 'À l’est d’Orange.'],
+    ['Gordes', 43.9114, 5.2003, 'near', 'Village perché face au Luberon.'],
     ['Bédarrides', 44.0400, 4.8975, 'near', 'Au confluent de l’Ouvèze, au nord de Sorgues.'],
     ['Châteauneuf-du-Pape', 44.0561, 4.8325, 'near', 'Le célèbre village viticole, entre Avignon et Orange.'],
     ['Monteux', 44.0361, 4.9967, 'near', 'Aux portes de Carpentras, dans le Comtat Venaissin.'],
@@ -126,7 +134,7 @@
     const marker = L.marker([p.lat, p.lng], { icon, keyboard: true, title: p.name, riseOnHover: true }).addTo(map);
     marker.bindTooltip(p.name, { direction: 'top', offset: [0, -10], className: 'zone-tip' });
     marker.bindPopup(
-      `<strong>${p.name}</strong><span class="pp-type ${p.type}">${p.type === 'near' ? 'Vaucluse' : 'Grand Avignon'}</span>` +
+      `<strong>${p.name}</strong><span class="pp-type ${p.type}">${p.type === 'near' ? 'Vaucluse et alentours' : 'Grand Avignon'}</span>` +
       `<p>${p.desc}</p><span class="pp-km">≈ ${p.km.toFixed(1).replace('.', ',')} km d'Avignon (à vol d'oiseau)</span><br>` +
       (p.page ? `<a class="pp-link" href="${ROOT}${p.page}/">Serrurier à ${p.name} →</a><br>` : '') +
       `<a class="pp-link" href="#contact">Demander une intervention →</a>`);
