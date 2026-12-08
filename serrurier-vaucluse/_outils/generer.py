@@ -25,7 +25,7 @@ NOM = 'Serrurier Vaucluse'
 TEL = '06 68 88 51 51'
 TEL_HREF = 'tel:+33668885151'
 TEL_INTL = '+33668885151'
-EMAIL = 'contact@serrurier-vaucluse.fr'      # À VÉRIFIER
+EMAIL = 'serrurierdu84@gmail.com'
 # Prise de rendez-vous dans le Google Agenda du client : URL de l'application web Apps Script
 # (voir _outils/google-apps-script/INSTALLATION.md). Vide = le formulaire propose d'appeler ou d'envoyer un SMS.
 AGENDA_URL = ''
